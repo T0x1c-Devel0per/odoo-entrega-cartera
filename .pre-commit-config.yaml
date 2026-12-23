@@ -30,6 +30,7 @@ repos:
       - id: pylint_odoo
         # The OCA must be the author only in modules published by the OCA.
         args:
+          - --load-plugins=pylint_odoo
           - --valid-odoo-versions=18.0
           - --disable=all
           - --enable=odoolint

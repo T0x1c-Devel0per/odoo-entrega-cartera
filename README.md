@@ -36,7 +36,7 @@ El freno viene apagado, para que instalar el módulo no detenga la operación.
 
 ## Límites conocidos
 
-- Un pago parcial registrado en un diario sin cuenta transitoria hace que Odoo 18 muestre la factura como pagada, y el módulo sigue lo que muestra Odoo.
+- Con la app de Contabilidad de Odoo (Enterprise), un pago parcial sin cuenta transitoria deja toda la factura «en proceso de pago», y el módulo deja de contarla.
 - Las notas crédito y los anticipos solo cuentan cuando se concilian con la factura.
 - Si la mercancía se envía a alguien que no es contacto del cliente, se mira la deuda de quien la recibe.
 - El Punto de Venta entrega sin pasar por la validación normal, así que no se frena.

@@ -1,4 +1,5 @@
 from datetime import timedelta
+from unittest.mock import patch
 
 from psycopg2 import IntegrityError
 
@@ -107,6 +108,7 @@ class TestStockPickingOverdueHold(AccountTestInvoicingCommon):
         picking = cls.env["stock.picking"].create(
             {
                 "partner_id": (partner or cls.delivery_address).id,
+                "company_id": picking_type.company_id.id,
                 "picking_type_id": picking_type.id,
                 "location_id": source.id,
                 "location_dest_id": destination.id,
@@ -114,6 +116,7 @@ class TestStockPickingOverdueHold(AccountTestInvoicingCommon):
                     Command.create(
                         {
                             "name": cls.product.name,
+                            "company_id": picking_type.company_id.id,
                             "product_id": cls.product.id,
                             "product_uom_qty": 2,
                             "location_id": source.id,
@@ -194,13 +197,24 @@ class TestStockPickingOverdueHold(AccountTestInvoicingCommon):
         self.assertDelivered(self._create_picking())
 
     def test_payment_without_journal_entry(self):
-        """New in Odoo 18: the invoice is paid, but the residual stays."""
+        """The invoice is in payment, but its residual does not change.
+
+        Odoo 18 only does it when the Accounting app is installed. That app is not in
+        Odoo Community, so the test replaces the method that tells them apart, as
+        the tests of Odoo do.
+        """
         self.inbound_payment_method_line.payment_account_id = False
         invoice = self._create_customer_invoice()
-        payment = self._register_payment(invoice)
-        self.assertFalse(payment.move_id)
-        self.assertEqual(invoice.amount_residual, 100)
-        self.assertDelivered(self._create_picking())
+        with patch.object(
+            self.env.registry["account.move"],
+            "_get_invoice_in_payment_state",
+            lambda move: "in_payment",
+        ):
+            payment = self._register_payment(invoice)
+            self.assertFalse(payment.move_id)
+            self.assertEqual(invoice.payment_state, "in_payment")
+            self.assertEqual(invoice.amount_residual, 100)
+            self.assertDelivered(self._create_picking())
 
     def test_partial_payment(self):
         invoice = self._create_customer_invoice(amount=100)

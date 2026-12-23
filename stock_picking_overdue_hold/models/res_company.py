@@ -36,9 +36,9 @@ class ResCompany(models.Model):
             ("partner_id", "in", partners.ids),
             ("parent_state", "=", "posted"),
             ("move_id.move_type", "=", "out_invoice"),
-            # A payment registered without an outstanding account has no journal
-            # entry in Odoo 18: the invoice is shown as paid, but its residual
-            # does not change until the bank statement is reconciled.
+            # In Odoo 18 with the Accounting app, a payment without an outstanding
+            # account has no journal entry. The invoice is in payment, but its
+            # residual does not change until the bank statement is reconciled.
             ("move_id.payment_state", "in", ("not_paid", "partial")),
             ("account_id.account_type", "=", "asset_receivable"),
             ("amount_residual", ">", 0),
