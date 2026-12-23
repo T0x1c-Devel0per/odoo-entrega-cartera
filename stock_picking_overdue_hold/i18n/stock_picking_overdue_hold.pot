@@ -82,6 +82,11 @@ msgid "Delivery released despite the overdue invoices."
 msgstr ""
 
 #. module: stock_picking_overdue_hold
+#: model:product.template,name:stock_picking_overdue_hold.product_product_demo_tool_product_template
+msgid "Demo Drill"
+msgstr ""
+
+#. module: stock_picking_overdue_hold
 #: model_terms:ir.ui.view,arch_db:stock_picking_overdue_hold.stock_picking_overdue_release_view_form
 msgid "Discard"
 msgstr ""
@@ -127,8 +132,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/stock_picking_overdue_hold/models/stock_picking.py:0
 msgid ""
-"Nothing was validated. These deliveries are on hold because the customer has "
-"overdue invoices:\n"
+"Nothing was validated. These deliveries are on hold because the customer has overdue invoices:\n"
 "\n"
 "%(deliveries)s\n"
 "\n"

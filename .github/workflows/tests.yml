@@ -52,4 +52,4 @@ jobs:
       - name: Compare the translation template with the code
         run: |
           oca_export_and_commit_pot
-          git diff ${{ github.sha }} HEAD
+          git diff --exit-code ${{ github.sha }} HEAD

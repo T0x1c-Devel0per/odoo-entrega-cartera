@@ -380,6 +380,9 @@ class TestStockPickingOverdueHold(AccountTestInvoicingCommon):
         release = release_form.record
         self.assertEqual(release.create_uid, self.release_user)
         self.assertTrue(release.create_date)
+        self.assertEqual(
+            release.action_close_dialog(), {"type": "ir.actions.act_window_close"}
+        )
 
         message = picking.message_ids[0]
         self.assertEqual(message.author_id, self.release_user.partner_id)
@@ -387,6 +390,14 @@ class TestStockPickingOverdueHold(AccountTestInvoicingCommon):
         self.assertIn("Overdue invoices: 1.", message.body)
         self.assertFalse(picking.overdue_hold_message)
         self.assertDelivered(picking)
+
+    def test_demo_delivery(self):
+        picking = self.env.ref(
+            "stock_picking_overdue_hold.stock_picking_on_hold", raise_if_not_found=False
+        )
+        if not picking:
+            self.skipTest("The demo data is not installed.")
+        self.assertIn("Overdue invoices: 1.", picking.sudo().overdue_hold_message)
 
     def test_release_only_one_delivery(self):
         self._create_customer_invoice()

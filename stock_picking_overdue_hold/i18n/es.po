@@ -92,6 +92,11 @@ msgid "Delivery released despite the overdue invoices."
 msgstr "Entrega autorizada a pesar de las facturas vencidas."
 
 #. module: stock_picking_overdue_hold
+#: model:product.template,name:stock_picking_overdue_hold.product_product_demo_tool_product_template
+msgid "Demo Drill"
+msgstr "Taladro de ejemplo"
+
+#. module: stock_picking_overdue_hold
 #: model_terms:ir.ui.view,arch_db:stock_picking_overdue_hold.stock_picking_overdue_release_view_form
 msgid "Discard"
 msgstr "Descartar"
@@ -137,15 +142,13 @@ msgstr "Última actualización el"
 #. odoo-python
 #: code:addons/stock_picking_overdue_hold/models/stock_picking.py:0
 msgid ""
-"Nothing was validated. These deliveries are on hold because the customer has "
-"overdue invoices:\n"
+"Nothing was validated. These deliveries are on hold because the customer has overdue invoices:\n"
 "\n"
 "%(deliveries)s\n"
 "\n"
 "A user with permission can release each one with a reason."
 msgstr ""
-"No se validó nada. Estas entregas están frenadas porque el cliente tiene "
-"facturas vencidas:\n"
+"No se validó nada. Estas entregas están frenadas porque el cliente tiene facturas vencidas:\n"
 "\n"
 "%(deliveries)s\n"
 "\n"
