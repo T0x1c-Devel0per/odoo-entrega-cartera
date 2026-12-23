@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="module_category_overdue_deliveries" model="ir.module.category">
+        <field name="name">Overdue Deliveries</field>
+        <field name="description">Who can release deliveries on hold.</field>
+        <field name="parent_id" ref="base.module_category_inventory" />
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="stock_picking_overdue_hold_group_release" model="res.groups">
+        <field name="name">Release Deliveries</field>
+        <field name="category_id" ref="module_category_overdue_deliveries" />
+        <field name="implied_ids" eval="[Command.link(ref('stock.group_stock_user'))]" />
+        <field
+            name="users"
+            eval="[Command.link(ref('base.user_root')), Command.link(ref('base.user_admin'))]"
+        />
+        <field
+            name="comment"
+        >Can release one delivery at a time, with a reason. It is not given to inventory administrators by default, so each company chooses who has it.</field>
+    </record>
+</odoo>

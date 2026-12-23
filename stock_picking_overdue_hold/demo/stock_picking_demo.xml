@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="product_product_demo_tool" model="product.product">
+        <field name="name">Demo Drill</field>
+        <field name="type">consu</field>
+        <field name="list_price">250</field>
+    </record>
+
+    <record id="stock_picking_on_hold" model="stock.picking">
+        <field name="partner_id" ref="res_partner_overdue_customer_warehouse" />
+        <field name="picking_type_id" ref="stock.picking_type_out" />
+        <field name="location_id" ref="stock.stock_location_stock" />
+        <field name="location_dest_id" ref="stock.stock_location_customers" />
+        <field
+            name="move_ids"
+            eval="[Command.create({
+                'name': 'Demo Drill',
+                'product_id': ref('product_product_demo_tool'),
+                'product_uom_qty': 5,
+                'location_id': ref('stock.stock_location_stock'),
+                'location_dest_id': ref('stock.stock_location_customers'),
+            })]"
+        />
+    </record>
+
+    <function model="stock.picking" name="action_confirm">
+        <value eval="[ref('stock_picking_on_hold')]" />
+    </function>
+</odoo>

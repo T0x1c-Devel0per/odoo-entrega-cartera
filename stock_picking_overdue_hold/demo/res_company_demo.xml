@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="base.main_company" model="res.company">
+        <field name="overdue_hold_enabled" eval="True" />
+        <field name="overdue_hold_grace_days">5</field>
+    </record>
+</odoo>

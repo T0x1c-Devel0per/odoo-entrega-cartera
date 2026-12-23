@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_picking_form" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.overdue.hold</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_cancel']" position="before">
+                <button
+                    name="%(stock_picking_overdue_release_action)d"
+                    type="action"
+                    string="Release Delivery"
+                    invisible="not overdue_hold_message"
+                    context="{'default_picking_id': id}"
+                    groups="stock_picking_overdue_hold.stock_picking_overdue_hold_group_release"
+                />
+            </xpath>
+            <xpath expr="//header" position="after">
+                <div
+                    class="alert alert-warning mb-0"
+                    role="alert"
+                    invisible="not overdue_hold_message"
+                >
+                    <strong class="me-1">Delivery on hold.</strong>
+                    <field name="overdue_hold_message" class="d-inline" />
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

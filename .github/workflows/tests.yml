@@ -1,0 +1,55 @@
+name: tests
+
+on:
+  push:
+    branches: ["18.0"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  style:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: pipx run pre-commit run --all-files --show-diff-on-failure
+
+  odoo:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    container: ghcr.io/oca/oca-ci/py3.10-odoo18.0:latest
+    services:
+      postgres:
+        image: postgres:12
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: odoo
+    env:
+      # Warnings in the Odoo log also fail the job.
+      OCA_ENABLE_CHECKLOG_ODOO: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install addons and dependencies
+        run: oca_install_addons
+      - name: Create the database with account and stock
+        run: oca_init_test_database
+      - name: Install the module and run its tests
+        run: oca_run_tests
+      - name: Coverage
+        run: coverage report --show-missing
+      - name: Compare the translation template with the code
+        run: |
+          oca_export_and_commit_pot
+          git diff ${{ github.sha }} HEAD

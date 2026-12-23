@@ -1,0 +1,239 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* stock_picking_overdue_hold
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 21:00+0000\n"
+"PO-Revision-Date: 2026-12-23 21:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: stock_picking_overdue_hold
+#. odoo-python
+#: code:addons/stock_picking_overdue_hold/models/stock_picking.py:0
+msgid ""
+"%(customer)s. Overdue invoices: %(count)s. Amount due: %(amount)s. Overdue "
+"since: %(date)s."
+msgstr ""
+"%(customer)s. Facturas vencidas: %(count)s. Saldo vencido: %(amount)s. "
+"Vencidas desde: %(date)s."
+
+#. module: stock_picking_overdue_hold
+#. odoo-python
+#: code:addons/stock_picking_overdue_hold/models/stock_picking_overdue_release.py:0
+msgid "%(delivery)s is not on hold, so there is nothing to release."
+msgstr "%(delivery)s no está frenada, así que no hay nada que autorizar."
+
+#. module: stock_picking_overdue_hold
+#: model_terms:ir.ui.view,arch_db:stock_picking_overdue_hold.view_picking_form
+msgid "<strong class=\"me-1\">Delivery on hold.</strong>"
+msgstr "<strong class=\"me-1\">Entrega frenada.</strong>"
+
+#. module: stock_picking_overdue_hold
+#: model:res.groups,comment:stock_picking_overdue_hold.stock_picking_overdue_hold_group_release
+msgid ""
+"Can release one delivery at a time, with a reason. It is not given to "
+"inventory administrators by default, so each company chooses who has it."
+msgstr ""
+"Puede autorizar una entrega a la vez, con un motivo. Los administradores de "
+"inventario no lo tienen de entrada, para que cada empresa escoja quién lo "
+"recibe."
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model,name:stock_picking_overdue_hold.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model.fields,field_description:stock_picking_overdue_hold.field_stock_picking_overdue_release__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model,name:stock_picking_overdue_hold.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model.fields,field_description:stock_picking_overdue_hold.field_stock_picking_overdue_release__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model.fields,field_description:stock_picking_overdue_hold.field_stock_picking_overdue_release__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model.fields,help:stock_picking_overdue_hold.field_res_company__overdue_hold_grace_days
+#: model:ir.model.fields,help:stock_picking_overdue_hold.field_res_config_settings__overdue_hold_grace_days
+msgid "Days after the due date before an unpaid invoice holds the deliveries."
+msgstr ""
+"Días que se esperan después del vencimiento antes de que una factura sin "
+"pagar frene las entregas."
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model.fields,field_description:stock_picking_overdue_hold.field_stock_picking_overdue_release__picking_id
+msgid "Delivery"
+msgstr "Entrega"
+
+#. module: stock_picking_overdue_hold
+#. odoo-python
+#: code:addons/stock_picking_overdue_hold/models/stock_picking_overdue_release.py:0
+msgid "Delivery released despite the overdue invoices."
+msgstr "Entrega autorizada a pesar de las facturas vencidas."
+
+#. module: stock_picking_overdue_hold
+#: model_terms:ir.ui.view,arch_db:stock_picking_overdue_hold.stock_picking_overdue_release_view_form
+msgid "Discard"
+msgstr "Descartar"
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model.fields,field_description:stock_picking_overdue_hold.field_stock_picking_overdue_release__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: stock_picking_overdue_hold
+#: model_terms:ir.ui.view,arch_db:stock_picking_overdue_hold.res_config_settings_view_form
+msgid "Do not validate deliveries while the customer has overdue invoices"
+msgstr "No validar entregas mientras el cliente tenga facturas vencidas"
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model.fields,field_description:stock_picking_overdue_hold.field_res_company__overdue_hold_grace_days
+#: model:ir.model.fields,field_description:stock_picking_overdue_hold.field_res_config_settings__overdue_hold_grace_days
+msgid "Grace Days"
+msgstr "Días de gracia"
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model.fields,field_description:stock_picking_overdue_hold.field_res_company__overdue_hold_enabled
+#: model:ir.model.fields,field_description:stock_picking_overdue_hold.field_res_config_settings__overdue_hold_enabled
+msgid "Hold Deliveries of Overdue Customers"
+msgstr "Frenar entregas de clientes con facturas vencidas"
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model.fields,field_description:stock_picking_overdue_hold.field_stock_picking_overdue_release__id
+msgid "ID"
+msgstr "ID"
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model.fields,field_description:stock_picking_overdue_hold.field_stock_picking_overdue_release__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model.fields,field_description:stock_picking_overdue_hold.field_stock_picking_overdue_release__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: stock_picking_overdue_hold
+#. odoo-python
+#: code:addons/stock_picking_overdue_hold/models/stock_picking.py:0
+msgid ""
+"Nothing was validated. These deliveries are on hold because the customer has "
+"overdue invoices:\n"
+"\n"
+"%(deliveries)s\n"
+"\n"
+"A user with permission can release each one with a reason."
+msgstr ""
+"No se validó nada. Estas entregas están frenadas porque el cliente tiene "
+"facturas vencidas:\n"
+"\n"
+"%(deliveries)s\n"
+"\n"
+"Una persona con permiso puede autorizar cada una con un motivo."
+
+#. module: stock_picking_overdue_hold
+#: model:ir.module.category,name:stock_picking_overdue_hold.module_category_overdue_deliveries
+msgid "Overdue Deliveries"
+msgstr "Entregas con cartera vencida"
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model,name:stock_picking_overdue_hold.model_stock_picking_overdue_release
+msgid "Overdue Delivery Release"
+msgstr "Autorización de entrega con cartera vencida"
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model.fields,field_description:stock_picking_overdue_hold.field_stock_picking__overdue_hold_message
+#: model:ir.model.fields,field_description:stock_picking_overdue_hold.field_stock_picking_overdue_release__overdue_hold_message
+msgid "Overdue Hold"
+msgstr "Freno por cartera"
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model.fields,field_description:stock_picking_overdue_hold.field_stock_picking__overdue_release_ids
+msgid "Overdue Releases"
+msgstr "Autorizaciones por cartera"
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model.fields,field_description:stock_picking_overdue_hold.field_stock_picking_overdue_release__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: stock_picking_overdue_hold
+#. odoo-python
+#: code:addons/stock_picking_overdue_hold/models/stock_picking_overdue_release.py:0
+msgid "Reason: %(reason)s"
+msgstr "Motivo: %(reason)s"
+
+#. module: stock_picking_overdue_hold
+#: model_terms:ir.ui.view,arch_db:stock_picking_overdue_hold.stock_picking_overdue_release_view_form
+msgid "Release"
+msgstr "Autorizar"
+
+#. module: stock_picking_overdue_hold
+#: model:res.groups,name:stock_picking_overdue_hold.stock_picking_overdue_hold_group_release
+msgid "Release Deliveries"
+msgstr "Autorizar entregas"
+
+#. module: stock_picking_overdue_hold
+#: model:ir.actions.act_window,name:stock_picking_overdue_hold.stock_picking_overdue_release_action
+#: model_terms:ir.ui.view,arch_db:stock_picking_overdue_hold.stock_picking_overdue_release_view_form
+#: model_terms:ir.ui.view,arch_db:stock_picking_overdue_hold.view_picking_form
+msgid "Release Delivery"
+msgstr "Autorizar entrega"
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model.constraint,message:stock_picking_overdue_hold.constraint_res_company_overdue_hold_grace_days_not_negative
+msgid "The grace days cannot be negative."
+msgstr "Los días de gracia no pueden ser negativos."
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model.constraint,message:stock_picking_overdue_hold.constraint_stock_picking_overdue_release_picking_unique
+msgid "This delivery was already released."
+msgstr "Esta entrega ya fue autorizada."
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model,name:stock_picking_overdue_hold.model_stock_picking
+msgid "Transfer"
+msgstr "Traslado"
+
+#. module: stock_picking_overdue_hold
+#: model:ir.module.category,description:stock_picking_overdue_hold.module_category_overdue_deliveries
+msgid "Who can release deliveries on hold."
+msgstr "Quién puede autorizar entregas frenadas."
+
+#. module: stock_picking_overdue_hold
+#: model:ir.model.fields,help:stock_picking_overdue_hold.field_stock_picking__overdue_hold_message
+#: model:ir.model.fields,help:stock_picking_overdue_hold.field_stock_picking_overdue_release__overdue_hold_message
+msgid "Why this delivery cannot be validated. Empty when it is not on hold."
+msgstr ""
+"Por qué no se puede validar esta entrega. Está vacío si no está frenada."
+
+#. module: stock_picking_overdue_hold
+#. odoo-python
+#: code:addons/stock_picking_overdue_hold/models/stock_picking_overdue_release.py:0
+msgid "Write the reason for the release."
+msgstr "Escribe el motivo de la autorización."
+
+#. module: stock_picking_overdue_hold
+#: model_terms:ir.ui.view,arch_db:stock_picking_overdue_hold.stock_picking_overdue_release_view_form
+msgid "e.g. The customer sent the proof of payment"
+msgstr "p. ej. El cliente envió el comprobante de pago"

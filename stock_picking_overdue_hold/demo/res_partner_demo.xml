@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_partner_overdue_customer" model="res.partner">
+        <field name="name">Ferretería Ejemplo</field>
+        <field name="is_company" eval="True" />
+        <field name="email">cartera@ferreteria.example.com</field>
+    </record>
+
+    <record id="res_partner_overdue_customer_warehouse" model="res.partner">
+        <field name="name">Bodega Norte</field>
+        <field name="type">delivery</field>
+        <field name="parent_id" ref="res_partner_overdue_customer" />
+    </record>
+</odoo>
